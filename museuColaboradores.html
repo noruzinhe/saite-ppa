@@ -165,32 +165,8 @@
         <section class="collab-section container" aria-labelledby="tituloProfs">
             <h2 id="tituloProfs">Professores</h2>
             <p class="collab-section__dica">Clique em um professor para ler a biografia.</p>
-            <div class="prof-grid">
-                <button class="prof-card" type="button" data-nome="Professor(a) 1" data-funcao="Programação" data-bio="Escreva aqui a biografia de Professor(a) 1: formação, trajetória e como contribuiu com o projeto.">
-                    <span class="foto-box foto-box--redonda">
-                        <img src="img/professor-1.jpg" alt="Foto de Professor(a) 1" loading="lazy" onerror="this.remove()">
-                        <span class="foto-box__ph">Foto</span>
-                    </span>
-                    <span class="prof-card__nome">Professor(a) 1</span>
-                    <span class="prof-card__funcao">Programação</span>
-                </button>
-                <button class="prof-card" type="button" data-nome="Professor(a) 2" data-funcao="Química" data-bio="Escreva aqui a biografia de Professor(a) 2: formação, trajetória e como contribuiu com o projeto.">
-                    <span class="foto-box foto-box--redonda">
-                        <img src="img/professor-2.jpg" alt="Foto de Professor(a) 2" loading="lazy" onerror="this.remove()">
-                        <span class="foto-box__ph">Foto</span>
-                    </span>
-                    <span class="prof-card__nome">Professor(a) 2</span>
-                    <span class="prof-card__funcao">Química</span>
-                </button>
-                <button class="prof-card" type="button" data-nome="Professor(a) 3" data-funcao="Física" data-bio="Escreva aqui a biografia de Professor(a) 3: formação, trajetória e como contribuiu com o projeto.">
-                    <span class="foto-box foto-box--redonda">
-                        <img src="img/professor-3.jpg" alt="Foto de Professor(a) 3" loading="lazy" onerror="this.remove()">
-                        <span class="foto-box__ph">Foto</span>
-                    </span>
-                    <span class="prof-card__nome">Professor(a) 3</span>
-                    <span class="prof-card__funcao">Física</span>
-                </button>
-            </div>
+            <!-- Preenchido pelo JS lá embaixo (lista "professores") -->
+            <div class="prof-grid" data-prof-grid></div>
         </section>
 
         <!-- SOBRE O SITE -->
@@ -245,15 +221,39 @@
     <script src="script.js"></script>
     <script>
         (function () {
+            /* ===== LISTA DOS PROFESSORES =====
+               Um bloco por professor.
+               Se ainda não tiver a foto, deixe foto: ""   */
+            var professores = [
+                {
+                    foto: "ColaboradoresFotos/Wadson.jpeg",
+                    nome: "Prof. Wadson Araújo",
+                    area: "Programação",
+                    bio: "Escreva aqui a biografia: formação, trajetória e como contribuiu com o projeto."
+                },
+                {
+                    foto: "ColaboradoresFotos/Tiago.jpeg",
+                    nome: "Prof. Tiago Santos",
+                    area: "Química",
+                    bio: "Escreva aqui a biografia: formação, trajetória e como contribuiu com o projeto."
+                },
+                {
+                    foto: "ColaboradoresFotos/Zanine.jpeg",
+                    nome: "Prof. Zanine Fabris",
+                    area: "Física",
+                    bio: "Escreva aqui a biografia: formação, trajetória e como contribuiu com o projeto."
+                }
+            ];
+
             /* ===== MODAL DOS PROFESSORES ===== */
             var modal = document.getElementById('profModal');
             var lastBtn = null;
 
-            function abrir(btn) {
+            function abrir(prof, btn) {
                 lastBtn = btn;
-                document.getElementById('profModalTitle').textContent = btn.dataset.nome;
-                document.getElementById('profModalFuncao').textContent = btn.dataset.funcao;
-                document.getElementById('profModalBio').textContent = btn.dataset.bio;
+                document.getElementById('profModalTitle').textContent = prof.nome;
+                document.getElementById('profModalFuncao').textContent = prof.area;
+                document.getElementById('profModalBio').textContent = prof.bio;
                 modal.hidden = false;
                 modal.querySelector('.photo-modal__close').focus();
             }
@@ -261,8 +261,46 @@
                 modal.hidden = true;
                 if (lastBtn) lastBtn.focus();
             }
-            document.querySelectorAll('.prof-card').forEach(function (b) {
-                b.addEventListener('click', function () { abrir(b); });
+
+            /* ===== MONTA OS CARDS DOS PROFESSORES ===== */
+            var profGrid = document.querySelector('[data-prof-grid]');
+
+            professores.forEach(function (prof) {
+                var btn = document.createElement('button');
+                btn.className = 'prof-card';
+                btn.type = 'button';
+
+                var box = document.createElement('span');
+                box.className = 'foto-box foto-box--redonda';
+
+                var ph = document.createElement('span');
+                ph.className = 'foto-box__ph';
+                ph.textContent = 'Foto';
+                box.appendChild(ph);
+
+                if (prof.foto) {
+                    var img = document.createElement('img');
+                    img.src = prof.foto;
+                    img.alt = 'Foto de ' + prof.nome;
+                    img.loading = 'lazy';
+                    img.onerror = function () { this.remove(); };
+                    box.appendChild(img);
+                }
+
+                var nome = document.createElement('span');
+                nome.className = 'prof-card__nome';
+                nome.textContent = prof.nome;
+
+                var area = document.createElement('span');
+                area.className = 'prof-card__funcao';
+                area.textContent = prof.area;
+
+                btn.appendChild(box);
+                btn.appendChild(nome);
+                btn.appendChild(area);
+                btn.addEventListener('click', function () { abrir(prof, btn); });
+
+                profGrid.appendChild(btn);
             });
             modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
                 el.addEventListener('click', fechar);
@@ -282,6 +320,7 @@
                 { foto: "ColaboradoresFotos/AnaGabrielly.jpeg", nome: "Ana Gabrielly" },
                 { foto: "ColaboradoresFotos/AnaJulia.jpeg", nome: "Ana Julia" },
                 { foto: "ColaboradoresFotos/Analice.jpeg", nome: "Analice Sena" },
+                { foto: "ColaboradoresFotos/Arthur.jpeg", nome: "Arthur Sanches" },
                 { foto: "ColaboradoresFotos/Bryan.jpeg", nome: "Bryan Gabriel" },
                 { foto: "ColaboradoresFotos/Edesia.jpeg", nome: "Edesia Sophia" },
                 { foto: "ColaboradoresFotos/EduardaFarias.jpeg", nome: "Eduarda Farias" },

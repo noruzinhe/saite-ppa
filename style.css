@@ -974,3 +974,147 @@ header {
                 transform: none;
             }
         }
+        /* ===== Complemento do style.css (só desta página) ===== */
+
+        /* TAMANHO ÚNICO de todas as imagens: mude só aqui */
+        .gallery-page { --foto-size: 160px; }
+
+        .collab-section { padding-top: 40px; padding-bottom: 20px; }
+        .collab-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+            margin: 0 0 8px;
+        }
+        .collab-section__dica { color: var(--light-text); font-size: .95rem; margin: 0 0 24px; }
+
+        /* Caixa de imagem padrão (mesmo tamanho para todas) */
+        .foto-box,
+        .foto-slot {
+            position: relative;
+            display: block;
+            width: var(--foto-size);
+            height: var(--foto-size);
+            overflow: hidden;
+            background: var(--sage);
+            flex: none;
+        }
+        .foto-box--redonda { border-radius: 50%; }
+        .foto-box img,
+        .foto-slot img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .foto-box__ph {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--pine-tree);
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        /* Professores */
+        .prof-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+        .prof-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 240px;
+            padding: 28px 20px 24px;
+            background: var(--pine-tree);
+            color: var(--white);
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            font-family: var(--font-body);
+            cursor: pointer;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+            transition: transform .3s var(--ease), border-color .3s var(--ease);
+        }
+        .prof-card:hover { transform: translateY(-6px); border-color: var(--sage); }
+        .prof-card .foto-box { margin-bottom: 10px; }
+        .prof-card__nome { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
+        .prof-card__funcao { color: var(--sage); font-size: .92rem; }
+
+        /* Texto sobre o site */
+        .alunos-texto {
+            background: var(--deep-deep-ocean);
+            border-left: 6px solid var(--sage);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+        }
+        .alunos-texto p { margin: 0; color: var(--light-text); font-size: 1.05rem; line-height: 1.8; }
+
+        /* Galeria dos alunos: foto + nome */
+        .foto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, var(--foto-size));
+            justify-content: center;
+            gap: 22px 14px;
+            margin-bottom: 70px;
+        }
+        .foto-slot {
+            margin: 0;
+            border-radius: var(--radius-sm);
+            background: var(--pine-tree);
+            border: 2px dashed var(--sage);
+        }
+        .foto-slot:has(img) { border-color: transparent; }
+        .foto-slot__num {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--sage);
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .colab-card {
+            margin: 0;
+            width: var(--foto-size);
+            text-align: center;
+            transition: transform .3s var(--ease);
+        }
+        .colab-card:hover { transform: translateY(-4px); }
+        .colab-card figcaption {
+            margin-top: 8px;
+            color: var(--light-text);
+            font-size: .9rem;
+            line-height: 1.3;
+        }
+
+        @media (max-width: 600px) {
+            .gallery-page { --foto-size: 130px; }
+            .prof-card { width: 100%; max-width: 280px; }
+        }
+        @media (max-width: 420px) {
+            .gallery-page { --foto-size: 105px; }
+        }
+    
+        /* Card em volta do carrossel (mesmo estilo dos professores) */
+.carousel-card {
+    background: var(--pine-tree);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding: 20px 20px 8px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+    transition: border-color .3s var(--ease);
+}
+.carousel-card:hover { border-color: var(--sage); }
+
+.carousel-card .carousel {
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+}
+
+@media (max-width: 600px) {
+    .carousel-card { padding: 12px 12px 4px; }
+}
