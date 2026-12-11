@@ -24,11 +24,6 @@
             margin: 0 0 8px;
         }
         .collab-section__dica { color: var(--light-text); font-size: .95rem; margin: 0 0 24px; }
-        .collab-section__dica code {
-            background: var(--pine-tree);
-            padding: 2px 8px;
-            border-radius: 6px;
-        }
 
         /* Caixa de imagem padrão (mesmo tamanho para todas) */
         .foto-box,
@@ -87,7 +82,7 @@
         .prof-card__nome { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
         .prof-card__funcao { color: var(--sage); font-size: .92rem; }
 
-        /* Texto dos alunos */
+        /* Texto sobre o site */
         .alunos-texto {
             background: var(--deep-deep-ocean);
             border-left: 6px solid var(--sage);
@@ -96,21 +91,20 @@
         }
         .alunos-texto p { margin: 0; color: var(--light-text); font-size: 1.05rem; line-height: 1.8; }
 
-        /* Galeria: 36 imagens, todas iguais */
+        /* Galeria dos alunos: foto + nome */
         .foto-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, var(--foto-size));
             justify-content: center;
-            gap: 14px;
+            gap: 22px 14px;
+            margin-bottom: 70px;
         }
         .foto-slot {
             margin: 0;
             border-radius: var(--radius-sm);
             background: var(--pine-tree);
             border: 2px dashed var(--sage);
-            transition: transform .3s var(--ease);
         }
-        .foto-slot:hover { transform: translateY(-4px); }
         .foto-slot:has(img) { border-color: transparent; }
         .foto-slot__num {
             position: absolute; inset: 0;
@@ -121,22 +115,18 @@
             font-weight: 700;
         }
 
-        /* Nomes dos alunos */
-        .alunos-nomes {
-            list-style: none;
+        .colab-card {
             margin: 0;
-            padding: 24px 28px;
-            background: var(--pine-tree);
-            border-radius: var(--radius);
-            columns: 3 220px;
-            column-gap: 28px;
-            margin-bottom: 70px;
+            width: var(--foto-size);
+            text-align: center;
+            transition: transform .3s var(--ease);
         }
-        .alunos-nomes li {
-            padding: 6px 0;
+        .colab-card:hover { transform: translateY(-4px); }
+        .colab-card figcaption {
+            margin-top: 8px;
             color: var(--light-text);
-            break-inside: avoid;
-            border-bottom: 1px solid rgba(224, 228, 214, .15);
+            font-size: .9rem;
+            line-height: 1.3;
         }
 
         @media (max-width: 600px) {
@@ -203,7 +193,7 @@
             </div>
         </section>
 
-        <!-- TEXTO DOS ALUNOS -->
+        <!-- SOBRE O SITE -->
         <section class="collab-section container" aria-labelledby="tituloAlunos">
             <h2 id="tituloAlunos">Sobre o site:</h2>
             <div class="alunos-texto">
@@ -211,199 +201,10 @@
             </div>
         </section>
 
-        <!-- GALERIA: 36 IMAGENS -->
+        <!-- GALERIA DOS ALUNOS (preenchida pelo JS lá embaixo) -->
         <section class="collab-section container" aria-labelledby="tituloGaleria">
             <h2 id="tituloGaleria">Equipe e bastidores</h2>
-            <p class="collab-section__dica">Coloque as imagens na pasta <code>img/</code> com os nomes <code>colab-01.jpg</code> até <code>colab-36.jpg</code>.</p>
-            <div class="foto-grid">
-                <figure class="foto-slot">
-                    <img src="AnaClara.jpeg" alt="Foto 01 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">01</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-02.jpg" alt="Foto 02 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">02</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-03.jpg" alt="Foto 03 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">03</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-04.jpg" alt="Foto 04 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">04</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-05.jpg" alt="Foto 05 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">05</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-06.jpg" alt="Foto 06 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">06</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-07.jpg" alt="Foto 07 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">07</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-08.jpg" alt="Foto 08 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">08</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-09.jpg" alt="Foto 09 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">09</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-10.jpg" alt="Foto 10 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">10</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-11.jpg" alt="Foto 11 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">11</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-12.jpg" alt="Foto 12 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">12</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-13.jpg" alt="Foto 13 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">13</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-14.jpg" alt="Foto 14 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">14</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-15.jpg" alt="Foto 15 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">15</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-16.jpg" alt="Foto 16 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">16</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-17.jpg" alt="Foto 17 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">17</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-18.jpg" alt="Foto 18 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">18</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-19.jpg" alt="Foto 19 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">19</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-20.jpg" alt="Foto 20 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">20</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-21.jpg" alt="Foto 21 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">21</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-22.jpg" alt="Foto 22 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">22</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-23.jpg" alt="Foto 23 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">23</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-24.jpg" alt="Foto 24 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">24</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-25.jpg" alt="Foto 25 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">25</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-26.jpg" alt="Foto 26 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">26</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-27.jpg" alt="Foto 27 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">27</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-28.jpg" alt="Foto 28 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">28</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-29.jpg" alt="Foto 29 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">29</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-30.jpg" alt="Foto 30 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">30</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-31.jpg" alt="Foto 31 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">31</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-32.jpg" alt="Foto 32 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">32</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-33.jpg" alt="Foto 33 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">33</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-34.jpg" alt="Foto 34 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">34</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-35.jpg" alt="Foto 35 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">35</span>
-                </figure>
-                <figure class="foto-slot">
-                    <img src="img/colab-36.jpg" alt="Foto 36 do projeto" loading="lazy" onerror="this.remove()">
-                    <span class="foto-slot__num">36</span>
-                </figure>
-            </div>
-        </section>
-
-        <!-- NOMES DOS ALUNOS -->
-        <section class="collab-section container" aria-labelledby="tituloNomes">
-            <h2 id="tituloNomes">Alunos participantes</h2>
-            <ul class="alunos-nomes">
-                <li>Nome do aluno 01</li>
-                <li>Nome do aluno 02</li>
-                <li>Nome do aluno 03</li>
-                <li>Nome do aluno 04</li>
-                <li>Nome do aluno 05</li>
-                <li>Nome do aluno 06</li>
-                <li>Nome do aluno 07</li>
-                <li>Nome do aluno 08</li>
-                <li>Nome do aluno 09</li>
-                <li>Nome do aluno 10</li>
-                <li>Nome do aluno 11</li>
-                <li>Nome do aluno 12</li>
-                <li>Nome do aluno 13</li>
-                <li>Nome do aluno 14</li>
-                <li>Nome do aluno 15</li>
-                <li>Nome do aluno 16</li>
-                <li>Nome do aluno 17</li>
-                <li>Nome do aluno 18</li>
-                <li>Nome do aluno 19</li>
-                <li>Nome do aluno 20</li>
-                <li>Nome do aluno 21</li>
-                <li>Nome do aluno 22</li>
-                <li>Nome do aluno 23</li>
-                <li>Nome do aluno 24</li>
-                <li>Nome do aluno 25</li>
-                <li>Nome do aluno 26</li>
-                <li>Nome do aluno 27</li>
-                <li>Nome do aluno 28</li>
-                <li>Nome do aluno 29</li>
-                <li>Nome do aluno 30</li>
-                <li>Nome do aluno 31</li>
-                <li>Nome do aluno 32</li>
-                <li>Nome do aluno 33</li>
-                <li>Nome do aluno 34</li>
-                <li>Nome do aluno 35</li>
-                <li>Nome do aluno 36</li>
-            </ul>
+            <div class="foto-grid" data-colab-grid></div>
         </section>
     </main>
 
@@ -433,7 +234,7 @@
                 <a href="museuH.html">História</a>
                 <a href="#">Estudo da água</a>
                 <a href="museuFotos.html">Fotos</a>
-                <a href="#">Colaboradores</a>
+                <a href="museuColaboradores.html">Colaboradores</a>
             </nav>
         </div>
         <div class="container site-footer__bottom">
@@ -444,8 +245,10 @@
     <script src="script.js"></script>
     <script>
         (function () {
+            /* ===== MODAL DOS PROFESSORES ===== */
             var modal = document.getElementById('profModal');
             var lastBtn = null;
+
             function abrir(btn) {
                 lastBtn = btn;
                 document.getElementById('profModalTitle').textContent = btn.dataset.nome;
@@ -469,6 +272,82 @@
             });
             document.querySelectorAll('[data-year]').forEach(function (el) {
                 el.textContent = new Date().getFullYear();
+            });
+
+            /* ===== LISTA DOS ALUNOS =====
+               Um bloco por aluno: a foto e o nome.
+               Se ainda não tiver a foto, deixe foto: ""   */
+            var alunos = [
+                { foto: "ColaboradoresFotos/AnaClara.jpeg", nome: "Ana Clara" },
+                { foto: "ColaboradoresFotos/AnaGabrielly.jpeg", nome: "Ana Gabrielly" },
+                { foto: "ColaboradoresFotos/AnaJulia.jpeg", nome: "Ana Julia" },
+                { foto: "ColaboradoresFotos/Analice.jpeg", nome: "Analice Sena" },
+                { foto: "ColaboradoresFotos/Bryan.jpeg", nome: "Bryan Gabriel" },
+                { foto: "ColaboradoresFotos/Edesia.jpeg", nome: "Edesia Sophia" },
+                { foto: "ColaboradoresFotos/EduardaFarias.jpeg", nome: "Eduarda Farias" },
+                { foto: "ColaboradoresFotos/EduardaLima.jpeg", nome: "Eduarda Lima" },
+                { foto: "ColaboradoresFotos/Gabriella.jpeg", nome: "Gabriella Gomes" },
+                { foto: "ColaboradoresFotos/Guilherme.jpeg", nome: "Guilherme Batista" },
+                { foto: "ColaboradoresFotos/Isabela.jpeg", nome: "Isabela Alencar" },
+                { foto: "ColaboradoresFotos/JoaoRoberto.jpeg", nome: "Joao Roberto" },
+                { foto: "ColaboradoresFotos/Joelton.jpeg", nome: "Joelton Rafik" },
+                { foto: "ColaboradoresFotos/Jullia.jpeg", nome: "Jullia Gois" },
+                { foto: "ColaboradoresFotos/Kaléu.jpeg", nome: "Kaléu Farias" },
+                { foto: "ColaboradoresFotos/LauraBorges.jpeg", nome: "Laura Borges" },
+                { foto: "ColaboradoresFotos/LauraSantos.jpeg", nome: "Laura Oliveira" },
+                { foto: "ColaboradoresFotos/Linna.jpeg", nome: "Linna Sofhie" },
+                { foto: "ColaboradoresFotos/Lorena.jpeg", nome: "Lorena Pinhão" },
+                { foto: "ColaboradoresFotos/Manoel.jpeg", nome: "Manoel Carlos" },
+                { foto: "ColaboradoresFotos/Marcio.jpeg", nome: "Marcio Kailler" },
+                { foto: "ColaboradoresFotos/Marina.jpeg", nome: "Marina Lorrany" },
+                { foto: "ColaboradoresFotos/Maylla.jpeg", nome: "Maylla Lemos" },
+                { foto: "ColaboradoresFotos/Pedro.jpeg", nome: "Pedro Henrique" },
+                { foto: "ColaboradoresFotos/Riquelme.jpeg", nome: "Riquelme Divino" },
+                { foto: "ColaboradoresFotos/Robert.jpeg", nome: "Robert Aquino" },
+                { foto: "ColaboradoresFotos/Thalysson.jpeg", nome: "Thalysson Davi" },
+                { foto: "ColaboradoresFotos/Vyctoria.jpeg", nome: "Vyctória Nunes" },
+                { foto: "ColaboradoresFotos/Ygor.jpeg", nome: "Ygor Duarte" },
+
+                // As 6 que faltam: troque o nome e coloque o caminho da foto
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" }
+            ];
+
+            /* ===== MONTA OS CARDS (foto + nome) ===== */
+            var grid = document.querySelector('[data-colab-grid]');
+
+            alunos.forEach(function (aluno, i) {
+                var card = document.createElement('figure');
+                card.className = 'colab-card';
+
+                var box = document.createElement('div');
+                box.className = 'foto-slot';
+
+                // número que aparece enquanto não tem foto
+                var num = document.createElement('span');
+                num.className = 'foto-slot__num';
+                num.textContent = String(i + 1).padStart(2, '0');
+                box.appendChild(num);
+
+                if (aluno.foto) {
+                    var img = document.createElement('img');
+                    img.src = aluno.foto;
+                    img.alt = 'Foto de ' + aluno.nome;
+                    img.loading = 'lazy';
+                    img.onerror = function () { this.remove(); };
+                    box.appendChild(img);
+                }
+
+                var nome = document.createElement('figcaption');
+                nome.textContent = aluno.nome;
+
+                card.appendChild(box);
+                card.appendChild(nome);
+                grid.appendChild(card);
             });
         })();
     </script>

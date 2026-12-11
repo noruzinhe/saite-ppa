@@ -39,7 +39,7 @@ a { color: inherit; }
 
 .container {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1500px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -688,3 +688,289 @@ header {
     line-height: 1.7;
     margin: 0 0 12px;
 }
+
+        /* ESTILOS EXCLUSIVOS DA PÁGINA HISTÓRIA */
+
+        #historia-conteudo {
+            width: 85%;
+            max-width: 1280px;
+            margin: 42px auto 80px;
+            color: white;
+            font-family: 'Comfortaa', sans-serif;
+        }
+
+        #historia-conteudo * {
+            box-sizing: border-box;
+        }
+
+        /* ORGANIZAÇÃO DOS TEXTOS E FOTOS */
+
+        #historia-conteudo .historia-bloco {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 50px;
+            padding: 48px 0;
+            margin: 0;
+            width: 100%;
+            min-height: 0;
+            background: transparent;
+            border-bottom: 1px solid rgba(255,255,255,0.35);
+        }
+
+        #historia-conteudo .historia-invertido {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        }
+
+        #historia-conteudo .historia-invertido .historia-foto {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        #historia-conteudo .historia-invertido .historia-texto {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        #historia-conteudo .historia-texto {
+            width: auto;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* TÍTULOS */
+
+        #historia-conteudo h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(32px, 3.3vw, 52px);
+            color: white;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0 0 20px;
+            text-align: left;
+        }
+
+        /* PARÁGRAFOS */
+
+        #historia-conteudo p {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 17px;
+            line-height: 1.85;
+            font-weight: 400;
+            color: white;
+            text-align: left;
+            margin: 0 0 16px;
+            padding: 0;
+        }
+
+        /* FOTOGRAFIAS */
+
+        #historia-conteudo .historia-foto {
+            margin: 0;
+            min-width: 0;
+        }
+
+        #historia-conteudo .historia-imagem {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background: rgba(44,52,27,0.17);
+            border: 1px solid rgba(255,255,255,0.55);
+            margin: 0;
+            padding: 0;
+        }
+
+        #historia-conteudo .historia-imagem img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        /* ZOOM NAS FOTOGRAFIAS */
+
+        #historia-conteudo .historia-foto:hover img {
+            transform: scale(1.06);
+        }
+
+        /* FOTOGRAFIAS NÃO ENCONTRADAS */
+
+        #historia-conteudo .historia-placeholder {
+            display: none;
+            position: absolute;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        #historia-conteudo .sem-foto img {
+            visibility: hidden;
+        }
+
+        #historia-conteudo .sem-foto .historia-placeholder {
+            display: flex;
+        }
+
+        /* LEGENDAS */
+
+        #historia-conteudo figcaption {
+            font-size: 14px;
+            line-height: 1.6;
+            color: white;
+            margin-top: 12px;
+            text-align: left;
+        }
+
+        /* REFERÊNCIAS INTERATIVAS */
+
+        #historia-conteudo details {
+            margin: 10px 0;
+            color: white;
+        }
+
+        #historia-conteudo summary {
+            cursor: pointer;
+            padding: 8px 0;
+            font-size: 14px;
+            color: white;
+        }
+
+        #historia-conteudo summary:hover {
+            text-decoration: underline;
+        }
+
+        #historia-conteudo details p {
+            font-size: 14px;
+            margin: 6px 0;
+            overflow-wrap: anywhere;
+        }
+
+        #historia-conteudo details[open] > p {
+            animation: aparecerReferencia 0.5s ease both;
+        }
+
+        #historia-conteudo a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        @keyframes aparecerReferencia {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ANIMAÇÕES DE ROLAGEM */
+
+        #historia-conteudo.historia-ativa .historia-animar {
+            opacity: 0;
+            transform: translateY(25px);
+            transition:
+                opacity 0.75s ease,
+                transform 0.75s ease;
+        }
+
+        #historia-conteudo.historia-ativa .historia-texto {
+            transform: translateX(-28px);
+        }
+
+        #historia-conteudo.historia-ativa .historia-foto {
+            transform: translateX(28px);
+            transition-delay: 0.12s;
+        }
+
+        #historia-conteudo.historia-ativa
+        .historia-invertido .historia-texto {
+            transform: translateX(28px);
+        }
+
+        #historia-conteudo.historia-ativa
+        .historia-invertido .historia-foto {
+            transform: translateX(-28px);
+        }
+
+        #historia-conteudo.historia-ativa
+        .historia-animar.historia-visivel {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* REFERÊNCIAS BIBLIOGRÁFICAS */
+
+        #historia-conteudo .historia-referencias {
+            padding: 48px 0;
+            margin: 0;
+            min-height: 0;
+            background: transparent;
+        }
+
+        #historia-conteudo .historia-referencias > details {
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 0;
+        }
+
+        /* RESPONSIVIDADE PARA CELULARES */
+
+        @media (max-width: 800px) {
+
+            #historia-conteudo {
+                width: 88%;
+                margin-top: 20px;
+            }
+
+            #historia-conteudo .historia-bloco,
+            #historia-conteudo .historia-invertido {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 20px;
+                padding: 32px 0;
+            }
+
+            #historia-conteudo .historia-invertido .historia-texto,
+            #historia-conteudo .historia-invertido .historia-foto {
+                grid-column: auto;
+                grid-row: auto;
+            }
+
+            #historia-conteudo p {
+                font-size: 15px;
+            }
+
+            #historia-conteudo.historia-ativa
+            .historia-bloco .historia-animar:not(.historia-visivel) {
+                transform: translateY(16px);
+            }
+        }
+
+        /* ACESSIBILIDADE */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            #historia-conteudo * {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            #historia-conteudo.historia-ativa .historia-animar {
+                opacity: 1;
+                transform: none;
+            }
+
+            #historia-conteudo .historia-foto:hover img {
+                transform: none;
+            }
+        }
