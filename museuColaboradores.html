@@ -10,7 +10,143 @@
     <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="colaboradores.css">
+
+    <style>
+        /* ===== Complemento do style.css (só desta página) ===== */
+
+        /* TAMANHO ÚNICO de todas as imagens: mude só aqui */
+        .gallery-page { --foto-size: 160px; }
+
+        .collab-section { padding-top: 40px; padding-bottom: 20px; }
+        .collab-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+            margin: 0 0 8px;
+        }
+        .collab-section__dica { color: var(--light-text); font-size: .95rem; margin: 0 0 24px; }
+        .collab-section__dica code {
+            background: var(--pine-tree);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* Caixa de imagem padrão (mesmo tamanho para todas) */
+        .foto-box,
+        .foto-slot {
+            position: relative;
+            display: block;
+            width: var(--foto-size);
+            height: var(--foto-size);
+            overflow: hidden;
+            background: var(--sage);
+            flex: none;
+        }
+        .foto-box--redonda { border-radius: 50%; }
+        .foto-box img,
+        .foto-slot img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .foto-box__ph {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--pine-tree);
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        /* Professores */
+        .prof-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+        .prof-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 240px;
+            padding: 28px 20px 24px;
+            background: var(--pine-tree);
+            color: var(--white);
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            font-family: var(--font-body);
+            cursor: pointer;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+            transition: transform .3s var(--ease), border-color .3s var(--ease);
+        }
+        .prof-card:hover { transform: translateY(-6px); border-color: var(--sage); }
+        .prof-card .foto-box { margin-bottom: 10px; }
+        .prof-card__nome { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
+        .prof-card__funcao { color: var(--sage); font-size: .92rem; }
+
+        /* Texto dos alunos */
+        .alunos-texto {
+            background: var(--deep-deep-ocean);
+            border-left: 6px solid var(--sage);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+        }
+        .alunos-texto p { margin: 0; color: var(--light-text); font-size: 1.05rem; line-height: 1.8; }
+
+        /* Galeria: 36 imagens, todas iguais */
+        .foto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, var(--foto-size));
+            justify-content: center;
+            gap: 14px;
+        }
+        .foto-slot {
+            margin: 0;
+            border-radius: var(--radius-sm);
+            background: var(--pine-tree);
+            border: 2px dashed var(--sage);
+            transition: transform .3s var(--ease);
+        }
+        .foto-slot:hover { transform: translateY(-4px); }
+        .foto-slot:has(img) { border-color: transparent; }
+        .foto-slot__num {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--sage);
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        /* Nomes dos alunos */
+        .alunos-nomes {
+            list-style: none;
+            margin: 0;
+            padding: 24px 28px;
+            background: var(--pine-tree);
+            border-radius: var(--radius);
+            columns: 3 220px;
+            column-gap: 28px;
+            margin-bottom: 70px;
+        }
+        .alunos-nomes li {
+            padding: 6px 0;
+            color: var(--light-text);
+            break-inside: avoid;
+            border-bottom: 1px solid rgba(224, 228, 214, .15);
+        }
+
+        @media (max-width: 600px) {
+            .gallery-page { --foto-size: 130px; }
+            .prof-card { width: 100%; max-width: 280px; }
+        }
+        @media (max-width: 420px) {
+            .gallery-page { --foto-size: 105px; }
+        }
+    </style>
     <title>Colaboradores - Museu Digital Rio de Contas</title>
 </head>
 <body>
@@ -40,26 +176,26 @@
             <h2 id="tituloProfs">Professores</h2>
             <p class="collab-section__dica">Clique em um professor para ler a biografia.</p>
             <div class="prof-grid">
-                <button class="prof-card" type="button" data-prof="1" data-nome="Professor(a) 1" data-funcao="Programação" data-bio="Escreva aqui a biografia de Professor(a) 1: formação, trajetória e como contribuiu com o projeto.">
-                    <span class="prof-card__foto">
+                <button class="prof-card" type="button" data-nome="Professor(a) 1" data-funcao="Programação" data-bio="Escreva aqui a biografia de Professor(a) 1: formação, trajetória e como contribuiu com o projeto.">
+                    <span class="foto-box foto-box--redonda">
                         <img src="img/professor-1.jpg" alt="Foto de Professor(a) 1" loading="lazy" onerror="this.remove()">
-                        <span class="prof-card__ph">Foto</span>
+                        <span class="foto-box__ph">Foto</span>
                     </span>
                     <span class="prof-card__nome">Professor(a) 1</span>
                     <span class="prof-card__funcao">Programação</span>
                 </button>
-                <button class="prof-card" type="button" data-prof="2" data-nome="Professor(a) 2" data-funcao="Química" data-bio="Escreva aqui a biografia de Professor(a) 2: formação, trajetória e como contribuiu com o projeto.">
-                    <span class="prof-card__foto">
+                <button class="prof-card" type="button" data-nome="Professor(a) 2" data-funcao="Química" data-bio="Escreva aqui a biografia de Professor(a) 2: formação, trajetória e como contribuiu com o projeto.">
+                    <span class="foto-box foto-box--redonda">
                         <img src="img/professor-2.jpg" alt="Foto de Professor(a) 2" loading="lazy" onerror="this.remove()">
-                        <span class="prof-card__ph">Foto</span>
+                        <span class="foto-box__ph">Foto</span>
                     </span>
                     <span class="prof-card__nome">Professor(a) 2</span>
                     <span class="prof-card__funcao">Química</span>
                 </button>
-                <button class="prof-card" type="button" data-prof="3" data-nome="Professor(a) 3" data-funcao="Física" data-bio="Escreva aqui a biografia de Professor(a) 3: formação, trajetória e como contribuiu com o projeto.">
-                    <span class="prof-card__foto">
+                <button class="prof-card" type="button" data-nome="Professor(a) 3" data-funcao="Física" data-bio="Escreva aqui a biografia de Professor(a) 3: formação, trajetória e como contribuiu com o projeto.">
+                    <span class="foto-box foto-box--redonda">
                         <img src="img/professor-3.jpg" alt="Foto de Professor(a) 3" loading="lazy" onerror="this.remove()">
-                        <span class="prof-card__ph">Foto</span>
+                        <span class="foto-box__ph">Foto</span>
                     </span>
                     <span class="prof-card__nome">Professor(a) 3</span>
                     <span class="prof-card__funcao">Física</span>
@@ -69,7 +205,7 @@
 
         <!-- TEXTO DOS ALUNOS -->
         <section class="collab-section container" aria-labelledby="tituloAlunos">
-            <h2 id="tituloAlunos">Mensagem dos alunos</h2>
+            <h2 id="tituloAlunos">Sobre o site:</h2>
             <div class="alunos-texto">
                 <p>Esse projeto foi produzido por alunos do 2° Ano do Ensino Médio Integrado do IFBA com o auxílio de professores especializados na área de programação, química e física. Agradecemos a ajuda e oportunidade para produzir o projeto!</p>
             </div>
@@ -81,7 +217,7 @@
             <p class="collab-section__dica">Coloque as imagens na pasta <code>img/</code> com os nomes <code>colab-01.jpg</code> até <code>colab-36.jpg</code>.</p>
             <div class="foto-grid">
                 <figure class="foto-slot">
-                    <img src="AnaClara.jpg" alt="Ana Clara Lopes" loading="lazy" onerror="this.remove()">
+                    <img src="AnaClara.jpeg" alt="Foto 01 do projeto" loading="lazy" onerror="this.remove()">
                     <span class="foto-slot__num">01</span>
                 </figure>
                 <figure class="foto-slot">
@@ -226,6 +362,49 @@
                 </figure>
             </div>
         </section>
+
+        <!-- NOMES DOS ALUNOS -->
+        <section class="collab-section container" aria-labelledby="tituloNomes">
+            <h2 id="tituloNomes">Alunos participantes</h2>
+            <ul class="alunos-nomes">
+                <li>Nome do aluno 01</li>
+                <li>Nome do aluno 02</li>
+                <li>Nome do aluno 03</li>
+                <li>Nome do aluno 04</li>
+                <li>Nome do aluno 05</li>
+                <li>Nome do aluno 06</li>
+                <li>Nome do aluno 07</li>
+                <li>Nome do aluno 08</li>
+                <li>Nome do aluno 09</li>
+                <li>Nome do aluno 10</li>
+                <li>Nome do aluno 11</li>
+                <li>Nome do aluno 12</li>
+                <li>Nome do aluno 13</li>
+                <li>Nome do aluno 14</li>
+                <li>Nome do aluno 15</li>
+                <li>Nome do aluno 16</li>
+                <li>Nome do aluno 17</li>
+                <li>Nome do aluno 18</li>
+                <li>Nome do aluno 19</li>
+                <li>Nome do aluno 20</li>
+                <li>Nome do aluno 21</li>
+                <li>Nome do aluno 22</li>
+                <li>Nome do aluno 23</li>
+                <li>Nome do aluno 24</li>
+                <li>Nome do aluno 25</li>
+                <li>Nome do aluno 26</li>
+                <li>Nome do aluno 27</li>
+                <li>Nome do aluno 28</li>
+                <li>Nome do aluno 29</li>
+                <li>Nome do aluno 30</li>
+                <li>Nome do aluno 31</li>
+                <li>Nome do aluno 32</li>
+                <li>Nome do aluno 33</li>
+                <li>Nome do aluno 34</li>
+                <li>Nome do aluno 35</li>
+                <li>Nome do aluno 36</li>
+            </ul>
+        </section>
     </main>
 
     <!-- MODAL DA BIOGRAFIA -->
@@ -263,5 +442,35 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+        (function () {
+            var modal = document.getElementById('profModal');
+            var lastBtn = null;
+            function abrir(btn) {
+                lastBtn = btn;
+                document.getElementById('profModalTitle').textContent = btn.dataset.nome;
+                document.getElementById('profModalFuncao').textContent = btn.dataset.funcao;
+                document.getElementById('profModalBio').textContent = btn.dataset.bio;
+                modal.hidden = false;
+                modal.querySelector('.photo-modal__close').focus();
+            }
+            function fechar() {
+                modal.hidden = true;
+                if (lastBtn) lastBtn.focus();
+            }
+            document.querySelectorAll('.prof-card').forEach(function (b) {
+                b.addEventListener('click', function () { abrir(b); });
+            });
+            modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
+                el.addEventListener('click', fechar);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !modal.hidden) fechar();
+            });
+            document.querySelectorAll('[data-year]').forEach(function (el) {
+                el.textContent = new Date().getFullYear();
+            });
+        })();
+    </script>
 </body>
 </html>

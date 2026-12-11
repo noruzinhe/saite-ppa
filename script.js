@@ -208,31 +208,4 @@ document.addEventListener("keydown", e => {
     }
 });
 
-        (function () {
-            var modal = document.getElementById('profModal');
-            var lastBtn = null;
-            function open(btn) {
-                lastBtn = btn;
-                document.getElementById('profModalTitle').textContent = btn.dataset.nome;
-                document.getElementById('profModalFuncao').textContent = btn.dataset.funcao;
-                document.getElementById('profModalBio').textContent = btn.dataset.bio;
-                modal.hidden = false;
-                modal.querySelector('.photo-modal__close').focus();
-            }
-            function close() {
-                modal.hidden = true;
-                if (lastBtn) lastBtn.focus();
-            }
-            document.querySelectorAll('.prof-card').forEach(function (b) {
-                b.addEventListener('click', function () { open(b); });
-            });
-            modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
-                el.addEventListener('click', close);
-            });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && !modal.hidden) close();
-            });
-            document.querySelectorAll('[data-year]').forEach(function (el) {
-                el.textContent = new Date().getFullYear();
-            });
-        })();
+ 
