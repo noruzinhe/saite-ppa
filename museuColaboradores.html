@@ -24,11 +24,6 @@
             margin: 0 0 8px;
         }
         .collab-section__dica { color: var(--light-text); font-size: .95rem; margin: 0 0 24px; }
-        .collab-section__dica code {
-            background: var(--pine-tree);
-            padding: 2px 8px;
-            border-radius: 6px;
-        }
 
         /* Caixa de imagem padrão (mesmo tamanho para todas) */
         .foto-box,
@@ -87,7 +82,7 @@
         .prof-card__nome { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
         .prof-card__funcao { color: var(--sage); font-size: .92rem; }
 
-        /* Texto dos alunos */
+        /* Texto sobre o site */
         .alunos-texto {
             background: var(--deep-deep-ocean);
             border-left: 6px solid var(--sage);
@@ -96,21 +91,20 @@
         }
         .alunos-texto p { margin: 0; color: var(--light-text); font-size: 1.05rem; line-height: 1.8; }
 
-        /* Galeria: 36 imagens, todas iguais */
+        /* Galeria dos alunos: foto + nome */
         .foto-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, var(--foto-size));
             justify-content: center;
-            gap: 14px;
+            gap: 22px 14px;
+            margin-bottom: 70px;
         }
         .foto-slot {
             margin: 0;
             border-radius: var(--radius-sm);
             background: var(--pine-tree);
             border: 2px dashed var(--sage);
-            transition: transform .3s var(--ease);
         }
-        .foto-slot:hover { transform: translateY(-4px); }
         .foto-slot:has(img) { border-color: transparent; }
         .foto-slot__num {
             position: absolute; inset: 0;
@@ -121,22 +115,18 @@
             font-weight: 700;
         }
 
-        /* Nomes dos alunos */
-        .alunos-nomes {
-            list-style: none;
+        .colab-card {
             margin: 0;
-            padding: 24px 28px;
-            background: var(--pine-tree);
-            border-radius: var(--radius);
-            columns: 3 220px;
-            column-gap: 28px;
-            margin-bottom: 70px;
+            width: var(--foto-size);
+            text-align: center;
+            transition: transform .3s var(--ease);
         }
-        .alunos-nomes li {
-            padding: 6px 0;
+        .colab-card:hover { transform: translateY(-4px); }
+        .colab-card figcaption {
+            margin-top: 8px;
             color: var(--light-text);
-            break-inside: avoid;
-            border-bottom: 1px solid rgba(224, 228, 214, .15);
+            font-size: .9rem;
+            line-height: 1.3;
         }
 
         @media (max-width: 600px) {
@@ -203,7 +193,7 @@
             </div>
         </section>
 
-        <!-- TEXTO DOS ALUNOS -->
+        <!-- SOBRE O SITE -->
         <section class="collab-section container" aria-labelledby="tituloAlunos">
             <h2 id="tituloAlunos">Sobre o site:</h2>
             <div class="alunos-texto">
@@ -211,7 +201,7 @@
             </div>
         </section>
 
-        <!-- GALERIA: 36 IMAGENS -->
+        <!-- GALERIA DOS ALUNOS (preenchida pelo JS lá embaixo) -->
         <section class="collab-section container" aria-labelledby="tituloGaleria">
             <h2 id="tituloGaleria">Equipe e bastidores</h2>
             <div class="foto-grid">
@@ -431,7 +421,7 @@
                 <a href="museuH.html">História</a>
                 <a href="#">Estudo da água</a>
                 <a href="museuFotos.html">Fotos</a>
-                <a href="#">Colaboradores</a>
+                <a href="museuColaboradores.html">Colaboradores</a>
             </nav>
         </div>
         <div class="container site-footer__bottom">
@@ -442,13 +432,39 @@
     <script src="script.js"></script>
     <script>
         (function () {
+            /* ===== LISTA DOS PROFESSORES =====
+               Um bloco por professor.
+               Se ainda não tiver a foto, deixe foto: ""   */
+            var professores = [
+                {
+                    foto: "ColaboradoresFotos/Wadson.jpeg",
+                    nome: "Prof. Wadson Araújo",
+                    area: "Programação",
+                    bio: "Escreva aqui a biografia: formação, trajetória e como contribuiu com o projeto."
+                },
+                {
+                    foto: "ColaboradoresFotos/Tiago.jpeg",
+                    nome: "Prof. Tiago Santos",
+                    area: "Química",
+                    bio: "Escreva aqui a biografia: formação, trajetória e como contribuiu com o projeto."
+                },
+                {
+                    foto: "ColaboradoresFotos/Zanine.jpeg",
+                    nome: "Prof. Zanine Fabris",
+                    area: "Física",
+                    bio: "Escreva aqui a biografia: formação, trajetória e como contribuiu com o projeto."
+                }
+            ];
+
+            /* ===== MODAL DOS PROFESSORES ===== */
             var modal = document.getElementById('profModal');
             var lastBtn = null;
-            function abrir(btn) {
+
+            function abrir(prof, btn) {
                 lastBtn = btn;
-                document.getElementById('profModalTitle').textContent = btn.dataset.nome;
-                document.getElementById('profModalFuncao').textContent = btn.dataset.funcao;
-                document.getElementById('profModalBio').textContent = btn.dataset.bio;
+                document.getElementById('profModalTitle').textContent = prof.nome;
+                document.getElementById('profModalFuncao').textContent = prof.area;
+                document.getElementById('profModalBio').textContent = prof.bio;
                 modal.hidden = false;
                 modal.querySelector('.photo-modal__close').focus();
             }
@@ -456,8 +472,46 @@
                 modal.hidden = true;
                 if (lastBtn) lastBtn.focus();
             }
-            document.querySelectorAll('.prof-card').forEach(function (b) {
-                b.addEventListener('click', function () { abrir(b); });
+
+            /* ===== MONTA OS CARDS DOS PROFESSORES ===== */
+            var profGrid = document.querySelector('[data-prof-grid]');
+
+            professores.forEach(function (prof) {
+                var btn = document.createElement('button');
+                btn.className = 'prof-card';
+                btn.type = 'button';
+
+                var box = document.createElement('span');
+                box.className = 'foto-box foto-box--redonda';
+
+                var ph = document.createElement('span');
+                ph.className = 'foto-box__ph';
+                ph.textContent = 'Foto';
+                box.appendChild(ph);
+
+                if (prof.foto) {
+                    var img = document.createElement('img');
+                    img.src = prof.foto;
+                    img.alt = 'Foto de ' + prof.nome;
+                    img.loading = 'lazy';
+                    img.onerror = function () { this.remove(); };
+                    box.appendChild(img);
+                }
+
+                var nome = document.createElement('span');
+                nome.className = 'prof-card__nome';
+                nome.textContent = prof.nome;
+
+                var area = document.createElement('span');
+                area.className = 'prof-card__funcao';
+                area.textContent = prof.area;
+
+                btn.appendChild(box);
+                btn.appendChild(nome);
+                btn.appendChild(area);
+                btn.addEventListener('click', function () { abrir(prof, btn); });
+
+                profGrid.appendChild(btn);
             });
             modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
                 el.addEventListener('click', fechar);
@@ -467,6 +521,83 @@
             });
             document.querySelectorAll('[data-year]').forEach(function (el) {
                 el.textContent = new Date().getFullYear();
+            });
+
+            /* ===== LISTA DOS ALUNOS =====
+               Um bloco por aluno: a foto e o nome.
+               Se ainda não tiver a foto, deixe foto: ""   */
+            var alunos = [
+                { foto: "ColaboradoresFotos/AnaClara.jpeg", nome: "Ana Clara" },
+                { foto: "ColaboradoresFotos/AnaGabrielly.jpeg", nome: "Ana Gabrielly" },
+                { foto: "ColaboradoresFotos/AnaJulia.jpeg", nome: "Ana Julia" },
+                { foto: "ColaboradoresFotos/Analice.jpeg", nome: "Analice Sena" },
+                { foto: "ColaboradoresFotos/Arthur.jpeg", nome: "Arthur Sanches" },
+                { foto: "ColaboradoresFotos/Bryan.jpeg", nome: "Bryan Gabriel" },
+                { foto: "ColaboradoresFotos/Edesia.jpeg", nome: "Edesia Sophia" },
+                { foto: "ColaboradoresFotos/EduardaFarias.jpeg", nome: "Eduarda Farias" },
+                { foto: "ColaboradoresFotos/EduardaLima.jpeg", nome: "Eduarda Lima" },
+                { foto: "ColaboradoresFotos/Gabriella.jpeg", nome: "Gabriella Gomes" },
+                { foto: "ColaboradoresFotos/Guilherme.jpeg", nome: "Guilherme Batista" },
+                { foto: "ColaboradoresFotos/Isabela.jpeg", nome: "Isabela Alencar" },
+                { foto: "ColaboradoresFotos/JoaoRoberto.jpeg", nome: "Joao Roberto" },
+                { foto: "ColaboradoresFotos/Joelton.jpeg", nome: "Joelton Rafik" },
+                { foto: "ColaboradoresFotos/Jullia.jpeg", nome: "Jullia Gois" },
+                { foto: "ColaboradoresFotos/Kaléu.jpeg", nome: "Kaléu Farias" },
+                { foto: "ColaboradoresFotos/LauraBorges.jpeg", nome: "Laura Borges" },
+                { foto: "ColaboradoresFotos/LauraSantos.jpeg", nome: "Laura Oliveira" },
+                { foto: "ColaboradoresFotos/Linna.jpeg", nome: "Linna Sofhie" },
+                { foto: "ColaboradoresFotos/Lorena.jpeg", nome: "Lorena Pinhão" },
+                { foto: "ColaboradoresFotos/Manoel.jpeg", nome: "Manoel Carlos" },
+                { foto: "ColaboradoresFotos/Marcio.jpeg", nome: "Marcio Kailler" },
+                { foto: "ColaboradoresFotos/Marina.jpeg", nome: "Marina Lorrany" },
+                { foto: "ColaboradoresFotos/Maylla.jpeg", nome: "Maylla Lemos" },
+                { foto: "ColaboradoresFotos/Pedro.jpeg", nome: "Pedro Henrique" },
+                { foto: "ColaboradoresFotos/Riquelme.jpeg", nome: "Riquelme Divino" },
+                { foto: "ColaboradoresFotos/Robert.jpeg", nome: "Robert Aquino" },
+                { foto: "ColaboradoresFotos/Thalysson.jpeg", nome: "Thalysson Davi" },
+                { foto: "ColaboradoresFotos/Vyctoria.jpeg", nome: "Vyctória Nunes" },
+                { foto: "ColaboradoresFotos/Ygor.jpeg", nome: "Ygor Duarte" },
+
+                // As 6 que faltam: troque o nome e coloque o caminho da foto
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" },
+                { foto: "", nome: "Nome do aluno" }
+            ];
+
+            /* ===== MONTA OS CARDS (foto + nome) ===== */
+            var grid = document.querySelector('[data-colab-grid]');
+
+            alunos.forEach(function (aluno, i) {
+                var card = document.createElement('figure');
+                card.className = 'colab-card';
+
+                var box = document.createElement('div');
+                box.className = 'foto-slot';
+
+                // número que aparece enquanto não tem foto
+                var num = document.createElement('span');
+                num.className = 'foto-slot__num';
+                num.textContent = String(i + 1).padStart(2, '0');
+                box.appendChild(num);
+
+                if (aluno.foto) {
+                    var img = document.createElement('img');
+                    img.src = aluno.foto;
+                    img.alt = 'Foto de ' + aluno.nome;
+                    img.loading = 'lazy';
+                    img.onerror = function () { this.remove(); };
+                    box.appendChild(img);
+                }
+
+                var nome = document.createElement('figcaption');
+                nome.textContent = aluno.nome;
+
+                card.appendChild(box);
+                card.appendChild(nome);
+                grid.appendChild(card);
             });
         })();
     </script>

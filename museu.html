@@ -1,50 +1,134 @@
 <!DOCTYPE html>
-    <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Museu Digital - Conheça o Rio de Contas. Projeto do IFBA Campus Ubaitaba.">
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 
+    <style>
+        /* ===== Complemento do style.css (só desta página) ===== */
 
-        <title>Museu Digital - Rio de Contas</title>
-    </head>
-    <body>
-       <nav class="site-nav">
-      <div class="site-nav__links" id="navLinks" data-nav-links>
+        .home-hero { padding: 40px 20px 24px; text-align: center; }
+        .home-hero .intro-title {
+            font-size: clamp(1.8rem, 4.5vw, 3rem);
+            line-height: 1.15;
+        }
+        .home-hero .intro-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-top: 8px;
+        }
+
+        /* Espaço do banner (imagem em fotos/banner.png) */
+        .banner-home__box {
+            position: relative;
+            aspect-ratio: 3 / 1;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--pine-tree);
+            border: 2px dashed var(--sage);
+        }
+        .banner-home__box:has(img) { border-color: transparent; }
+        .banner-home__box img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .banner-home__ph {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--sage);
+            font-weight: 700;
+        }
+
+        /* Localização */
+        .mapa-info { padding: 40px 20px 60px; animation: none; }
+        .mapa-info__grid { box-shadow: none; }
+        .mapa-info__mapa { min-height: 0; min-width: 0; }
+        .mapa-info__mapa img { min-height: 280px; }
+        .mapa-info__texto a { color: var(--light-text); }
+        .mapa-info__texto a:hover { color: var(--sage); }
+
+        @media (max-width: 760px) {
+            .banner-home__box { aspect-ratio: 16 / 9; }
+            .mapa-info__mapa img { min-height: 200px; }
+        }
+    </style>
+
+    <title>Museu Digital - Rio de Contas</title>
+</head>
+<body>
+
+    <header>
+        <nav class="site-nav">
+            <div class="site-nav__links" id="navLinks" data-nav-links>
                 <a href="museu.html" class="is-active">Início</a>
+                <a href="museuH.html">História</a>
+                <a href="museuEstudo.html">Estudo da água</a>
+                <a href="museuFotos.html">Fotos</a>
+                <a href="museuColaboradores.html">Colaboradores</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+
+        <section class="home-hero">
+            <h1 class="intro-title">Museu Digital - Conheça o Rio de Contas</h1>
+            <p class="intro-subtitle">IFBA Campus Ubaitaba</p>
+        </section>
+
+        <!-- BANNER -->
+        <section class="banner-home container" aria-label="Banner do museu">
+            <div class="banner-home__box">
+                <img src="ColaboradoresFotos/MUSEUDIGITALBANNER.jpeg" alt="Banner do Museu Digital Rio de Contas" onerror="this.remove()">
+                <span class="banner-home__ph">Espaço para o banner</span>
+            </div>
+        </section>
+
+        <!-- LOCALIZAÇÃO -->
+        <section class="mapa-info">
+            <div class="container mapa-info__grid">
+
+                <div class="mapa-info__mapa">
+                    <img src="fotos/foto-rio_de_contas.png" alt="Mapa do Rio de Contas">
+                </div>
+
+                <div class="mapa-info__texto">
+                    <h2>Localização do Rio de Contas</h2>
+                    <a href="https://earth.google.com/web/search/ubaitaba/@-14.30876425,-39.3225434,49.79858578a,4406.03078821d,35y,360h,0t,0r/data=Cj4aEAoML2cvMXl3MF93NmMzGAIiJgokCbrOgX24FyfAEeZgh9wQqDHAGX2x1wNwy0DAIS1qRJmA-kbAQgIIAToDCgEwQgIIAA" target="_blank" rel="noopener noreferrer">Localização do Rio de Contas em Ubaitaba</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__grid">
+            <div>
+                <p class="site-footer__brand">Museu Digital — Rio de Contas</p>
+                <p class="site-footer__note">IFBA Campus Ubaitaba 2° Ano · Projeto escolar em desenvolvimento</p>
+            </div>
+            <nav class="site-footer__links" aria-label="Links do rodapé">
+                <a href="museu.html">Início</a>
                 <a href="museuH.html">História</a>
                 <a href="#">Estudo da água</a>
                 <a href="museuFotos.html">Fotos</a>
-                <a href="#">Colaboradores</a>
-            </div>
+                <a href="museuColaboradores.html">Colaboradores</a>
             </nav>
-         
-<main id="conteudo">
-<section class="mapa-info">
-    <div class="container mapa-info__grid">
-
-        <div class="mapa-info__mapa">
-            <img src="mapa.jpg" alt="Mapa do Rio de Contas">
         </div>
-
-        <div class="mapa-info__texto">
-            <h2>Onde fica o Rio de Contas</h2>
-            <p>Escreva aqui o texto descritivo sobre o mapa.</p>
+        <div class="container site-footer__bottom">
+            <p>© <span data-year></span> Museu Digital - Rio de Contas. Conteúdo produzido para fins educacionais.</p>
         </div>
+    </footer>
 
-    </div>
-</section>
-</main>
-
-  <div id="banner_baixo">
-        <img src="fundo_plantas.jpg">
-    </div>
-    
-    </body>
+    <script src="script.js"></script>
+</body>
 </html>

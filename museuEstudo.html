@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estudo da água do Museu Digital Rio de Contas: cádmio, níquel, mercúrio, nitrato e glifosato.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ===== Complemento do style.css (só desta página) ===== */
+
+        .collab-section { padding-top: 40px; padding-bottom: 20px; }
+        /* página mais larga: a tabela mantém o tamanho, a imagem ganha o espaço extra */
+        .collab-section.container { max-width: 1300px; }
+        .collab-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+            margin: 0 0 20px;
+        }
+
+        /* Texto introdutório */
+        .texto-box {
+            background: var(--deep-deep-ocean);
+            border-left: 6px solid var(--sage);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+        }
+        .texto-box p { margin: 0 0 14px; color: var(--light-text); font-size: 1.05rem; line-height: 1.8; }
+        .texto-box p:last-child { margin-bottom: 0; }
+
+        /* Cartão de cada substância */
+        .subst-lista { display: grid; gap: 28px; }
+
+        .subst-card {
+            background: var(--pine-tree);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+        .subst-card h3 {
+            font-size: 1.6rem;
+            text-align: left;
+            margin: 0 0 18px;
+        }
+        .subst-card__corpo {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        @media (min-width: 1000px) {
+            .subst-card__corpo { grid-template-columns: 540px 1fr; }
+        }
+
+        /* Tabela */
+        .subst-tabela {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            font-size: .95rem;
+        }
+        .subst-tabela th,
+        .subst-tabela td {
+            padding: 11px 14px;
+            border: 1px solid rgba(224, 228, 214, .2);
+            text-align: left;
+            line-height: 1.45;
+        }
+        .subst-tabela th {
+            width: 38%;
+            background: var(--sage);
+            color: var(--pine-tree);
+            font-weight: 700;
+        }
+        .subst-tabela td { color: var(--light-text); }
+
+        /* Imagem */
+        .subst-card__fig { margin: 0; display: flex; flex-direction: column; }
+        .foto-box {
+            position: relative;
+            flex: 1;
+            min-height: 320px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--deep-deep-ocean);
+            border: 2px dashed var(--sage);
+        }
+        .foto-box:has(img) { border-color: transparent; }
+        .foto-box img {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .foto-box__ph {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            padding: 12px;
+            color: var(--sage);
+            font-weight: 700;
+            font-size: .9rem;
+        }
+        .subst-card__fig figcaption {
+            margin-top: 8px;
+            font-size: .8rem;
+            color: var(--light-text);
+            opacity: .8;
+        }
+        .subst-card__fig figcaption a:hover { color: var(--sage); }
+
+        /* Referências */
+        .refs-box {
+            background: var(--pine-tree);
+            border-radius: var(--radius);
+            padding: 24px 32px;
+            margin-bottom: 70px;
+        }
+        .refs-box h3 { font-size: 1.2rem; text-align: left; margin: 0 0 12px; }
+        .refs-box ol { margin: 0; padding-left: 22px; color: var(--light-text); line-height: 1.7; }
+        .refs-box li { padding: 3px 0; }
+
+        @media (max-width: 760px) {
+            .subst-card__corpo { grid-template-columns: 1fr; }
+            .foto-box { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+            .subst-tabela th { width: 42%; }
+            .texto-box { padding: 22px; }
+        }
+    </style>
+
+    <title>Estudo da água - Museu Digital Rio de Contas</title>
+</head>
+<body>
+
+    <header>
+        <nav class="site-nav">
+            <div class="site-nav__links" id="navLinks" data-nav-links>
+                <a href="museu.html">Início</a>
+                <a href="museuH.html">História</a>
+                <a href="museuAgua.html" class="is-active">Estudo da água</a>
+                <a href="museuFotos.html">Fotos</a>
+                <a href="museuColaboradores.html">Colaboradores</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo" class="gallery-page">
+        <section class="intro-project">
+            <h1 class="intro-title">Estudo da água</h1>
+            <p class="intro-subtitle">Cinco substâncias avaliadas na água e no solo</p>
+        </section>
+
+        <!-- TEXTO INTRODUTÓRIO -->
+        <section class="collab-section container" aria-labelledby="tituloIntro">
+            <h2 id="tituloIntro">Introdução</h2>
+            <div class="texto-box">
+                <p>Tudo na natureza é formado por pecinhas minúsculas chamadas elementos químicos. Para saber se a água e o solo estão saudáveis, os cientistas usam uma escala de 0 a 14 chamada pH, que mostra se o ambiente está ácido (como o limão), neutro (equilibrado no número 7) ou alcalino (como o sabão).</p>
+                <p>O pH funciona como o "chefe" da natureza: se a água de um rio fica muito ácida, ela acaba soltando metais tóxicos que estavam presos nas pedras, o que faz muito mal para os peixes. Para descobrir se um ambiente está limpo ou poluído, avaliamos cinco substâncias principais na água e no solo.</p>
+            </div>
+        </section>
+
+        <!-- SUBSTÂNCIAS -->
+        <section class="collab-section container" aria-labelledby="tituloSubst">
+            <h2 id="tituloSubst">Substâncias analisadas</h2>
+            <div class="subst-lista">
+
+            <article class="subst-card" id="cadmio">
+                <h3>Cádmio</h3>
+                <div class="subst-card__corpo">
+                    <table class="subst-tabela">
+                        <caption class="sr-only">Ficha técnica: Cádmio</caption>
+                        <tbody>
+                        <tr><th scope="row">Nome:</th><td>Cádmio</td></tr>
+                        <tr><th scope="row">Fórmula:</th><td>Cd</td></tr>
+                        <tr><th scope="row">N° Atômico:</th><td>48</td></tr>
+                        <tr><th scope="row">Propriedades:</th><td>Metal denso, maleável e bioacumulativo</td></tr>
+                        <tr><th scope="row">Onde Encontrar:</th><td>Minérios, baterias, pigmentos e cigarro</td></tr>
+                        <tr><th scope="row">Riscos à Saúde:</th><td>Danos renais e ósseos</td></tr>
+                        <tr><th scope="row">Riscos Ambientais:</th><td>Fitotoxicidade e bioacumulação</td></tr>
+                        <tr><th scope="row">Concentração Segura:</th><td>Até 0,0003 mg/L</td></tr>
+                        </tbody>
+                    </table>
+                    <figure class="subst-card__fig">
+                        <div class="foto-box">
+                            <img src="ColaboradoresFotos/Cadmio.webp" alt="Imagem de Cádmio" loading="lazy" onerror="this.remove()">
+                            <span class="foto-box__ph">Imagem: Cádmio<br>(img/cadmio.jpg)</span>
+                        </div>
+                        <figcaption>Fonte da imagem: <a href="https://geologyscience.com/wp-content/uploads/2023/07/Sphalerite-Zinc-Blende-jpeg.webp" target="_blank" rel="noopener noreferrer">geologyscience.com</a></figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="subst-card" id="niquel">
+                <h3>Níquel</h3>
+                <div class="subst-card__corpo">
+                    <table class="subst-tabela">
+                        <caption class="sr-only">Ficha técnica: Níquel</caption>
+                        <tbody>
+                        <tr><th scope="row">Nome:</th><td>Níquel</td></tr>
+                        <tr><th scope="row">Fórmula:</th><td>Ni</td></tr>
+                        <tr><th scope="row">N° Atômico:</th><td>28</td></tr>
+                        <tr><th scope="row">Propriedades:</th><td>Metal duro e resistente à corrosão</td></tr>
+                        <tr><th scope="row">Onde Encontrar:</th><td>Aço inoxidável, bijuterias e baterias</td></tr>
+                        <tr><th scope="row">Riscos à Saúde:</th><td>Dermatite alérgica de contato</td></tr>
+                        <tr><th scope="row">Riscos Ambientais:</th><td>Alterações em plantas e no solo</td></tr>
+                        <tr><th scope="row">Concentração Segura:</th><td>Até 0,07 mg/L</td></tr>
+                        </tbody>
+                    </table>
+                    <figure class="subst-card__fig">
+                        <div class="foto-box">
+                            <img src="ColaboradoresFotos/niquel.jpg" alt="Imagem de Níquel" loading="lazy" onerror="this.remove()">
+                            <span class="foto-box__ph">Imagem: Níquel<br>(img/niquel.jpg)</span>
+                        </div>
+                        <figcaption>Fonte da imagem: <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvcwtfR5LiKS6maeWxkxUpf8gLZ-SZ7gQyvjr9P9meBsfcCDZkFo5UoPFH&amp;s=10" target="_blank" rel="noopener noreferrer">Google Imagens</a></figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="subst-card" id="mercurio">
+                <h3>Mercúrio</h3>
+                <div class="subst-card__corpo">
+                    <table class="subst-tabela">
+                        <caption class="sr-only">Ficha técnica: Mercúrio</caption>
+                        <tbody>
+                        <tr><th scope="row">Nome:</th><td>Mercúrio</td></tr>
+                        <tr><th scope="row">Fórmula:</th><td>Hg</td></tr>
+                        <tr><th scope="row">N° Atômico:</th><td>80</td></tr>
+                        <tr><th scope="row">Propriedades:</th><td>Metal líquido à temperatura ambiente</td></tr>
+                        <tr><th scope="row">Onde Encontrar:</th><td>Garimpo e lâmpadas</td></tr>
+                        <tr><th scope="row">Riscos à Saúde:</th><td>Danos neurológicos e renais</td></tr>
+                        <tr><th scope="row">Riscos Ambientais:</th><td>Biomagnificação da cadeia alimentar</td></tr>
+                        <tr><th scope="row">Concentração Segura:</th><td>Até 0,001 mg/L</td></tr>
+                        </tbody>
+                    </table>
+                    <figure class="subst-card__fig">
+                        <div class="foto-box">
+                            <img src="ColaboradoresFotos/mercurio.jpg" alt="Imagem de Mercúrio" loading="lazy" onerror="this.remove()">
+                            <span class="foto-box__ph">Imagem: Mercúrio<br>(img/mercurio.jpg)</span>
+                        </div>
+                        <figcaption>Fonte da imagem: <a href="https://upload.wikimedia.org/wikipedia/commons/9/99/Pouring_liquid_mercury_bionerd.jpg?utm_source=pt.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="subst-card" id="nitrato">
+                <h3>Nitrato</h3>
+                <div class="subst-card__corpo">
+                    <table class="subst-tabela">
+                        <caption class="sr-only">Ficha técnica: Nitrato</caption>
+                        <tbody>
+                        <tr><th scope="row">Nome:</th><td>Nitrato</td></tr>
+                        <tr><th scope="row">Fórmula:</th><td>NO<sub>3</sub><sup>-</sup></td></tr>
+                        <tr><th scope="row">N° Atômico:</th><td>Não possui</td></tr>
+                        <tr><th scope="row">Propriedades:</th><td>Ânion solúvel e móvel em água</td></tr>
+                        <tr><th scope="row">Onde Encontrar:</th><td>Fertilizantes, esgotos e efluentes</td></tr>
+                        <tr><th scope="row">Riscos à Saúde:</th><td>Asfixia celular e risco de câncer gástrico.</td></tr>
+                        <tr><th scope="row">Riscos Ambientais:</th><td>Excesso de proliferação de algas, anoxia e prejudicial a animais marinhos</td></tr>
+                        <tr><th scope="row">Concentração Segura:</th><td>Até 50 mg/L</td></tr>
+                        </tbody>
+                    </table>
+                    <figure class="subst-card__fig">
+                        <div class="foto-box">
+                            <img src="ColaboradoresFotos/nitrato.jpg" alt="Imagem de Nitrato" loading="lazy" onerror="this.remove()">
+                            <span class="foto-box__ph">Imagem: Nitrato<br>(img/nitrato.jpg)</span>
+                        </div>
+                        <figcaption>Fonte da imagem: <a href="https://terramagna.com.br/wp-content/uploads/2022/06/Saco-solo-nitrato.jpg" target="_blank" rel="noopener noreferrer">terramagna.com.br</a></figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="subst-card" id="glifosato">
+                <h3>Glifosato</h3>
+                <div class="subst-card__corpo">
+                    <table class="subst-tabela">
+                        <caption class="sr-only">Ficha técnica: Glifosato</caption>
+                        <tbody>
+                        <tr><th scope="row">Nome:</th><td>Glifosato</td></tr>
+                        <tr><th scope="row">Fórmula:</th><td>C<sub>3</sub>H<sub>8</sub>NO<sub>5</sub>P</td></tr>
+                        <tr><th scope="row">N° Atômico:</th><td>Não possui</td></tr>
+                        <tr><th scope="row">Propriedades:</th><td>Herbicida sistêmico não seletivo</td></tr>
+                        <tr><th scope="row">Onde Encontrar:</th><td>Resíduos, monoculturas transgênicas e herbicidas</td></tr>
+                        <tr><th scope="row">Riscos à Saúde:</th><td>Irritação na pele e nos olhos</td></tr>
+                        <tr><th scope="row">Riscos Ambientais:</th><td>Toxicidade para anfíbios, organismos aquáticos, alteração do solo e prejudicial às abelhas</td></tr>
+                        <tr><th scope="row">Concentração Segura:</th><td>Até 0,5 mg/L</td></tr>
+                        </tbody>
+                    </table>
+                    <figure class="subst-card__fig">
+                        <div class="foto-box">
+                            <img src="ColaboradoresFotos/glifozato.jpg" alt="Imagem de Glifosato" loading="lazy" onerror="this.remove()">
+                            <span class="foto-box__ph">Imagem: Glifosato<br>(img/glifosato.jpg)</span>
+                        </div>
+                        <figcaption>Fonte da imagem: <a href="https://cdn.distribuidoralopes.com.br/produtos/37909/37909.jpg" target="_blank" rel="noopener noreferrer">distribuidoralopes.com.br</a></figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            </div>
+        </section>
+
+        <!-- REFERÊNCIAS -->
+        <section class="collab-section container" aria-labelledby="tituloRefs">
+            <h2 id="tituloRefs">Referências</h2>
+            <div class="refs-box">
+                <h3>Referências Científicas</h3>
+                <ol>
+                    <li>IARC / OMS: Monographs on the Identification of Carcinogenic Hazards to Humans (Volume 100C e Volume 112).</li>
+                    <li>OMS: Guidelines for Drinking-water Quality, 4ª edição (2022).</li>
+                    <li>Ministério da Saúde (Brasil): Portaria GM/MS nº 888, de 4 de maio de 2021.</li>
+                    <li>US EPA: National Primary Drinking Water Regulations / IRIS Summaries.</li>
+                    <li>Artigos: Jarup, L. (2003); Grandjean &amp; Landrigan (2014); Ward et al. (2018); Landrigan &amp; Belpoggi (2018).</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__grid">
+            <div>
+                <p class="site-footer__brand">Museu Digital — Rio de Contas</p>
+                <p class="site-footer__note">IFBA Campus Ubaitaba 2° Ano · Projeto escolar em desenvolvimento</p>
+            </div>
+            <nav class="site-footer__links" aria-label="Links do rodapé">
+                <a href="museu.html">Início</a>
+                <a href="museuH.html">História</a>
+                <a href="museuAgua.html">Estudo da água</a>
+                <a href="museuFotos.html">Fotos</a>
+                <a href="museuColaboradores.html">Colaboradores</a>
+            </nav>
+        </div>
+        <div class="container site-footer__bottom">
+            <p>© <span data-year></span> Museu Digital - Rio de Contas. Conteúdo produzido para fins educacionais.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.querySelectorAll('[data-year]').forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
