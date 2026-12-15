@@ -49,6 +49,94 @@
             font-weight: 700;
         }
 
+
+        /* Introdução */
+        .intro-museu { padding: 40px 20px 0; }
+        .intro-museu h2.secao-titulo {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+            margin: 0 0 8px;
+        }
+        .intro-museu .secao-sub {
+            color: var(--light-text);
+            margin: 0 0 24px;
+            line-height: 1.6;
+        }
+        .intro-sobre {
+            background: var(--deep-deep-ocean);
+            border-left: 6px solid var(--sage);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            margin-bottom: 56px;
+        }
+        .intro-sobre p { margin: 0 0 12px; color: var(--light-text); font-size: 1.05rem; line-height: 1.8; }
+        .intro-sobre p:last-child { margin-bottom: 0; }
+
+        .portas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .porta {
+            display: flex;
+            flex-direction: column;
+            background: var(--pine-tree);
+            color: var(--white);
+            text-decoration: none;
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            padding: 30px 30px 26px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+            transition: transform .3s var(--ease), border-color .3s var(--ease);
+        }
+        .porta:hover { transform: translateY(-6px); border-color: var(--sage); }
+        .porta__num {
+            font-family: var(--font-display);
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--sage);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .porta h3 {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+            text-align: left;
+            margin: 0 0 12px;
+        }
+        .porta p { color: var(--light-text); line-height: 1.7; margin: 0 0 16px; }
+        .porta__topicos {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0;
+            margin: 0 0 22px;
+        }
+        .porta__topicos li {
+            background: rgba(153, 169, 137, .18);
+            color: var(--light-text);
+            border-radius: var(--radius-pill);
+            padding: 5px 14px;
+            font-size: .85rem;
+        }
+        .porta__ir {
+            margin-top: auto;
+            align-self: flex-start;
+            background: var(--sage);
+            color: var(--pine-tree);
+            font-weight: 700;
+            border-radius: var(--radius-pill);
+            padding: 10px 22px;
+            transition: background-color .25s var(--ease);
+        }
+        .porta:hover .porta__ir { background: var(--light-text); }
+        @media (max-width: 760px) {
+            .portas { grid-template-columns: 1fr; }
+            .intro-sobre { padding: 22px 22px; }
+        }
+
+
         /* Localização */
         .mapa-info { padding: 40px 20px 60px; animation: none; }
         .mapa-info__grid { box-shadow: none; }
@@ -94,6 +182,74 @@
             </div>
         </section>
 
+        <!-- INTRODUÇÃO -->
+        <section class="intro-museu container" aria-labelledby="tituloSobre">
+            <h2 class="secao-titulo" id="tituloSobre">O que foi feito neste site</h2>
+            <div class="intro-sobre">
+                <p>Este museu digital foi produzido por alunos do 2° ano do Ensino Médio Integrado do IFBA Campus Ubaitaba, com a ajuda de professores de programação, química e física. A ideia foi reunir num só lugar a história do Rio de Contas, que nasce na Serra da Tromba, na Chapada Diamantina, e desce pela Bahia até desaguar no Oceano Atlântico, em Itacaré, passando por Ubaitaba, cidade onde o rio ajudou a formar o povoado.</p>
+                <p>A gente pesquisou a história e a economia do rio, fotografou lugares da região, buscou imagens antigas no IBGE e estudou o que pode estar poluindo a água. Cada parte virou uma página do site, e você pode visitar na ordem que quiser.</p>
+            </div>
+
+            <h2 class="secao-titulo" id="tituloPortas">Por onde começar</h2>
+            <p class="secao-sub">O museu tem quatro espaços. Escolha um para entrar.</p>
+
+            <div class="portas">
+                <a class="porta" href="museuH.html">
+                    <span class="porta__num">01</span>
+                    <h3>História</h3>
+                    <p>Aqui você descobre como o Rio de Contas moldou a vida de quem mora na região. A página começa pela caracterização geral da bacia, que tem cerca de 55.483 km² e ocupa 10,2% do território da Bahia, e segue contando como o rio foi ocupado, desde os povos indígenas e as minas de ouro abertas em 1721 até o Arraial de Tabocas, destruído pela enchente de 1914 e reconstruído como Itapira. Quase todo trecho vem com uma fotografia e a referência dela: local, fonte e época.</p>
+                    <ul class="porta__topicos">
+                        <li>Caracterização geral</li>
+                        <li>História</li>
+                        <li>Economia</li>
+                        <li>Agricultura</li>
+                        <li>Cultura</li>
+                        <li>Características naturais</li>
+                    </ul>
+                    <span class="porta__ir">Entrar na História</span>
+                </a>
+
+                <a class="porta" href="museuEstudo.html">
+                    <span class="porta__num">02</span>
+                    <h3>Estudo da água</h3>
+                    <p>É a parte científica do projeto. Começa com uma introdução ao assunto e analisa cinco substâncias que podem afetar a qualidade da água do rio, explicando o que cada uma é e por que merece atenção. No final estão as referências científicas usadas na pesquisa, para você conferir de onde vieram as informações.</p>
+                    <ul class="porta__topicos">
+                        <li>Cádmio</li>
+                        <li>Níquel</li>
+                        <li>Mercúrio</li>
+                        <li>Nitrato</li>
+                        <li>Glifosato</li>
+                        <li>Referências</li>
+                    </ul>
+                    <span class="porta__ir">Entrar no Estudo da água</span>
+                </a>
+
+                <a class="porta" href="museuFotos.html">
+                    <span class="porta__num">03</span>
+                    <h3>Fotos</h3>
+                    <p>A galeria do museu reúne registros do rio e da região em dois formatos: um carrossel com as imagens passando uma a uma e um mural com todas juntas. Ao clicar numa foto, abre uma janela com as informações dela, como local e data. É o lugar para ver o Rio de Contas de perto.</p>
+                    <ul class="porta__topicos">
+                        <li>Carrossel</li>
+                        <li>Mural de fotografias</li>
+                        <li>Informações de cada foto</li>
+                    </ul>
+                    <span class="porta__ir">Entrar nas Fotos</span>
+                </a>
+
+                <a class="porta" href="museuColaboradores.html">
+                    <span class="porta__num">04</span>
+                    <h3>Colaboradores</h3>
+                    <p>Aqui estão as pessoas que fizeram o museu. Você pode clicar em cada professor para ler a biografia e ver como ele contribuiu com o projeto, e conhecer todos os alunos que participaram, cada um com sua foto e seu nome.</p>
+                    <ul class="porta__topicos">
+                        <li>Professores</li>
+                        <li>Sobre o site</li>
+                        <li>Equipe de alunos</li>
+                    </ul>
+                    <span class="porta__ir">Entrar nos Colaboradores</span>
+                </a>
+            </div>
+        </section>
+
         <!-- LOCALIZAÇÃO -->
         <section class="mapa-info">
             <div class="container mapa-info__grid">
@@ -119,7 +275,7 @@
             <nav class="site-footer__links" aria-label="Links do rodapé">
                 <a href="museu.html">Início</a>
                 <a href="museuH.html">História</a>
-                <a href="#">Estudo da água</a>
+                <a href="museuEstudo.html">Estudo da água</a>
                 <a href="museuFotos.html">Fotos</a>
                 <a href="museuColaboradores.html">Colaboradores</a>
             </nav>

@@ -4,41 +4,81 @@
    ========================================================== */
 
 /* ---------- 1. LISTA DE FOTOS ----------
-   Para adicionar uma foto, copie um bloco { ... } e mude os dados.
-   formato: "square" (quadrada), "tall" (em pé) ou "wide" (deitada)
-   destaque: true = aparece no carrossel lá em cima               */
-const fotos = [
-    {
-        src: "fotos/foto_6.jpg",
-        titulo: "Rio de Contas em Ubaitaba",
-        fotografo: "Nome do fotógrafo",
-        local: "Ubaitaba, BA",
-        data: "Dezembro de 2026",
-        descricao: "Escreva aqui uma descrição da foto.",
-        formato: "wide",
-        destaque: true
-    },
-    {
-        src: "fotos/foto_9.jpg",
-        titulo: "Mata ciliar",
-        fotografo: "Nome do fotógrafo",
-        local: "Ubaitaba, BA",
-        data: "Dezembro de 2026",
-        descricao: "Escreva aqui uma descrição da foto.",
-        formato: "tall",
-        destaque: true
-    },
-    {
-        src: "fotos/foto_3.webp",
-        titulo: "Ponte sobre o rio",
-        fotografo: "Nome do fotógrafo",
-        local: "Ubaitaba, BA",
-        data: "Dezembro de 2026",
-        descricao: "Escreva aqui uma descrição da foto.",
-        formato: "square",
-        destaque: false
-    }
+   Para adicionar uma foto nova: coloque o arquivo na pasta "fotos"
+   e escreva o nome dele na lista "arquivos" abaixo.
+   Todas aparecem no carrossel e no mural.
+
+   Para dar título/descrição a uma foto específica, use "detalhes"
+   (a chave é o nome do arquivo).                                    */
+const arquivos = [
+    "IMG-20260821-WA0001.jpg",
+    "IMG-20260821-WA0009.jpg",
+    "IMG-20260821-WA0021.jpg",
+    "IMG-20260821-WA0023.jpg",
+    "IMG-20260821-WA0026.jpg",
+    "IMG-20260821-WA0028.jpg",
+    "IMG-20260821-WA0029.jpg",
+    "IMG-20260821-WA0066.jpg",
+    "IMG-20260821-WA0067.jpg",
+    "IMG-20260828-WA0004.jpg",
+    "IMG-20260918-WA0005.jpg",
+    "IMG-20260918-WA0006.jpg",
+    "IMG-20260918-WA0007.jpg",
+    "IMG-20260918-WA0008.jpg",
+    "IMG-20260918-WA0009.jpg",
+    "IMG-20260918-WA0011.jpg",
+    "IMG-20260918-WA0012.jpg",
+    "IMG-20260918-WA0013.jpg",
+    "IMG-20260918-WA0014.jpg",
+    "IMG-20260918-WA0015.jpg",
+    "ba33210.jpg",
+    "ba33211.jpg",
+    "ba33213.jpg",
+    "ba33214.jpg",
+    "ba33217.jpg",
+    "foto-rio_de_contas.png",
+    "foto_1.webp",
+    "foto_10.jpg",
+    "foto_2.webp",
+    "foto_3.webp",
+    "foto_4.jpeg",
+    "foto_5.jpg",
+    "foto_6.jpg",
+    "foto_7.jpg",
+    "foto_8.webp",
+    "foto_9.jpg",
+    "fotos1.jpeg",
+    "fotos2.jpeg",
+    "fotos3.jpeg",
+    "fotos4.jpeg",
+    "fotos5.jpeg",
+    "fotos6.jpeg",
+    "fotos7.jpeg",
+    "fotos8.jpeg",
+    "fotos9.jpeg"
 ];
+
+const detalhes = {
+    "foto_6.jpg": { titulo: "Rio de Contas em Ubaitaba" },
+    "foto_9.jpg": { titulo: "Mata ciliar" },
+    "foto_3.webp": { titulo: "Ponte sobre o rio" }
+};
+
+const formatos = ["wide", "tall", "square"]; // varia o tamanho no mural
+
+const fotos = arquivos.map((arquivo, i) => {
+    const extra = detalhes[arquivo] || {};
+    return {
+        src: "fotos/" + arquivo,
+        titulo: extra.titulo || "Registro " + (i + 1),
+        fotografo: extra.fotografo || "Nome do fotógrafo",
+        local: extra.local || "Ubaitaba, BA",
+        data: extra.data || "2026",
+        descricao: extra.descricao || "",
+        formato: extra.formato || formatos[i % formatos.length],
+        destaque: true
+    };
+});
 
 /* ---------- 2. MENU (hambúrguer no celular) ---------- */
 const navToggle = document.querySelector("[data-nav-toggle]");
@@ -68,7 +108,9 @@ function abrirModal(foto) {
     modal.querySelector("[data-modal-fotografo]").textContent = foto.fotografo;
     modal.querySelector("[data-modal-local]").textContent = foto.local;
     modal.querySelector("[data-modal-data]").textContent = foto.data;
-    modal.querySelector("[data-modal-descricao]").textContent = foto.descricao;
+    const desc = modal.querySelector("[data-modal-descricao]");
+    desc.textContent = foto.descricao;
+    desc.hidden = !foto.descricao; // esconde se não tiver descrição
 
     ultimoFoco = document.activeElement;
     modal.hidden = false;
@@ -207,5 +249,3 @@ document.addEventListener("keydown", e => {
         if (e.key === "ArrowRight") irPara(atual + 1);
     }
 });
-
- 
