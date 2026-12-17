@@ -85,9 +85,24 @@ const navToggle = document.querySelector("[data-nav-toggle]");
 const navLinks = document.querySelector("[data-nav-links]");
 
 if (navToggle && navLinks) {
-    navToggle.addEventListener("click", () => {
-        const aberto = navLinks.classList.toggle("is-open");
+    function alternarMenu(abrir) {
+        const aberto = navLinks.classList.toggle("is-open", abrir);
         navToggle.setAttribute("aria-expanded", aberto);
+        const rotulo = navToggle.querySelector(".sr-only");
+        if (rotulo) rotulo.textContent = aberto ? "Fechar menu" : "Abrir menu";
+    }
+
+    navToggle.addEventListener("click", () => alternarMenu());
+
+    // fecha ao clicar num link, ao apertar Esc ou ao clicar fora
+    navLinks.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => alternarMenu(false));
+    });
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") alternarMenu(false);
+    });
+    document.addEventListener("click", e => {
+        if (!e.target.closest(".site-nav")) alternarMenu(false);
     });
 }
 
